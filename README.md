@@ -54,31 +54,80 @@ Python 3.12, standard library only · Swift with Core ML and [FluidAudio](https:
 
 ## Install
 
-You need an Apple silicon Mac with macOS 14 or newer, Xcode, Chrome, and about 3 GB of disk for the models.
+### What you need
+
+| | |
+|---|---|
+| **Mac** | Apple silicon (M1 or newer), macOS 14 or newer. Windows and Intel Macs do not work. |
+| **Memory** | Developed on an M3 Pro with 18 GB. It uses about 3 GB while it runs. Other sizes are untested. |
+| **Free disk space** | About 3 GB for the models, plus room for the build. |
+| **Browser** | Chrome. |
+
+**Using an AI helper?** Ask it to read [AGENTS.md](AGENTS.md) first. It lists the setup, the commands and the rules in one short page.
+
+### Steps
+
+Run these in order, in the same Terminal window.
+
+**1. Apple's command line tools.** Skip this if you have them.
+
+```bash
+xcode-select --install
+```
+
+**2. Homebrew.** Follow [brew.sh](https://brew.sh), including the "Next steps" it prints at the end. Then:
 
 ```bash
 brew install python@3.12 llama.cpp
 ```
 
+**3. Get the code.**
+
+```bash
+git clone https://github.com/khanflictz/realtime-conversation-ai.git && cd realtime-conversation-ai
+```
+
+**4. Build the speech helper.** The first time takes a few minutes.
+
 ```bash
 swift build -c release --package-path speech
 ```
+
+**5. Download the AI models.** This is the big one, about 3 GB. Each file is checked against a SHA-256.
 
 ```bash
 python3.12 scripts/fetch_models.py
 ```
 
+**6. Make the demo call**, with two of your Mac's own voices.
+
 ```bash
 python3.12 scripts/make_demo.py
 ```
+
+**7. Start it.** Wait for `Ready`, and leave this window open.
 
 ```bash
 python3.12 engine/server.py
 ```
 
-Open http://localhost:8790 and press **Play the demo call**. No microphone is needed.
+**8.** Open http://localhost:8790 in Chrome and press **Play the demo call**. No microphone is needed.
 
-For a real call, put the other person on speaker, press **Learn my voice** once, tick the box, and press **Start listening**.
+For a real call, put the other person on speaker, press **Learn my voice** once, tick the box, and press **Start listening**. To quit, press Ctrl+C in the Terminal window.
+
+### If something goes wrong
+
+| Message | What to do |
+|---|---|
+| `llama-server is missing.` | Run step 2 again. |
+| `Missing: ...` | The message names what is not there. The speech helper comes from step 4, the models from step 5. |
+| `This Mac does not have the voice ...` | Add that voice in System Settings, Accessibility, Spoken Content. Then run step 6 again. |
+| `Port 8790 is in use.` | Start it with `--port 8791` and open that address. |
+| There is no demo button | Run step 6, then start it again. |
+
+**Update:** press Ctrl+C, run `git pull`, then steps 4 to 7.
+
+**Remove:** delete the project folder and `~/Library/Application Support/RealtimeConversationAI`, which holds your voiceprint if you made one.
 
 ## Please ask first
 
