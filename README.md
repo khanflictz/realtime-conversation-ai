@@ -96,7 +96,7 @@ python -m unittest tests/test_calls.py
 
 The 25 tests use small stand-ins for the AI models, so they take about a second. They cover turn-taking, voice checks, line checks, notes, privacy requests and the web service. The real models are tried by the benchmark, which runs on a Mac and not in CI.
 
-CI runs Ruff, Bandit, pip-audit, Gitleaks and a script that refuses models, recordings and personal paths. Actions are pinned to commits. CodeQL and the macOS build run once the repository is public.
+CI runs Ruff, Bandit, pip-audit, Gitleaks and a script that refuses models, recordings and personal paths. Actions are pinned to commits. CodeQL scans the code, and a macOS job builds the speech helper.
 
 ## Choices worth explaining
 
