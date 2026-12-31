@@ -1,0 +1,14 @@
+target-version = "py312"
+line-length = 140
+extend-exclude = ["build", "assets", "models", "speech"]
+
+[lint]
+select = ["E4", "E7", "E9", "F", "B", "S", "UP", "PLE"]
+ignore = [
+  "B905",
+  "S101", "S110",
+  "S603", "S607",  # helper programs are run with argument lists, never through a shell
+]
+
+[lint.per-file-ignores]
+"tests/*" = ["S"]

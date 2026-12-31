@@ -1,0 +1,34 @@
+# Built or downloaded
+/build/
+/assets/
+/models/
+speech/.build/
+speech/.swiftpm/
+.venv/
+__pycache__/
+*.pyc
+.ruff_cache/
+.coverage
+
+# AI model weights
+*.gguf
+*.bin
+*.mlmodelc
+*.mlpackage
+
+# Voiceprints, sound and logs. These are personal and must never be committed.
+voiceprint.json
+*.wav
+*.mp3
+*.m4a
+*.aiff
+*.log
+.env
+.env.*
+*.pem
+*.p12
+*.key
+
+.DS_Store
+.vscode/
+.idea/

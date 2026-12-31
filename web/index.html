@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Call Helper</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <span id="status">Off. Nothing is listening.</span>
+  <button id="who" hidden title="Wrong person? Click to switch"></button>
+  <span class="push"></span>
+  <button id="demo" hidden>Play the demo call</button>
+  <button id="learn">Learn my voice</button>
+  <label><input type="checkbox" id="ok"> Everyone agreed to captions</label>
+  <button id="start" class="main" disabled>Start listening</button>
+  <button id="stop" disabled>Stop</button>
+</header>
+<main>
+  <section id="talk" aria-label="Live captions"><p class="empty">Captions show up here while people talk.</p></section>
+  <section id="next">
+    <h2>You could say</h2>
+    <p id="line" aria-live="polite">Your next line shows up here.</p>
+    <div class="row" id="styles" role="group" aria-label="Style"></div>
+    <dl id="times">
+      <div><dt>Speech to text</dt><dd id="t-hear">–</dd></div>
+      <div><dt>First word</dt><dd id="t-first">–</dd></div>
+      <div><dt>After their last sound</dt><dd id="t-wait">–</dd></div>
+    </dl>
+  </section>
+</main>
+<footer>
+  <input id="typed" type="text" placeholder="Or type what they said and press Return" aria-label="Type what they said">
+  <span id="hint"></span>
+  <meter id="level" min="0" max="0.15" value="0" aria-label="Mic level"></meter>
+  <label>Mic cutoff <input type="range" id="gate" min="0.005" max="0.08" step="0.005" value="0.015"></label>
+</footer>
+<dialog id="after">
+  <h2>After the call</h2>
+  <p id="summary"></p>
+  <ul id="notes"></ul>
+  <p class="dim">Nothing was saved. Copy what you want to keep.</p>
+  <div class="row"><button id="copy">Copy</button><button class="push" data-close>Close and clear</button></div>
+</dialog>
+<dialog id="voicebox">
+  <h2>Learn my voice</h2>
+  <p id="voicetext"></p>
+  <div class="row"><button id="record" class="main">Record</button><button id="forget" hidden>Forget my voice</button><button class="push" data-close>Close</button></div>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
